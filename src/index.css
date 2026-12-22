@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F1F0EC;
+  --color-ink: #111111;
+  --color-accent: #FF5733;
+  --color-ai: #7138D9;
+  --color-gridline: #D9D7D0;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  html {
+    background-color: #F1F0EC;
+    color: #111111;
+    font-family: "DM Sans", sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F1F0EC;
+    color: #111111;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #FF5733;
+    outline-offset: 2px;
+  }
+}
+
+.bg-editorial-grid {
+  background-color: #F1F0EC;
+  background-image:
+    linear-gradient(to right, rgba(217, 215, 208, 0.72) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 215, 208, 0.72) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dark-grid {
+  background-color: #111111;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #111111;
+}
+
+.text-outline-paper {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(241, 240, 236, 0.55);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle paper grain using pure CSS repeating gradients (no external assets) */
+.paper-frame {
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.06),
+    0 16px 36px -12px rgba(17, 17, 17, 0.14);
+}
